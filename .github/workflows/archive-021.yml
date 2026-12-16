@@ -1,0 +1,24 @@
+name: Archive Android 0.2.1 download
+on:
+  push:
+    branches: [archive-android-021]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish signed installer separately from card releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat archive-payload/part-* > archive.zip
+          echo 'a7b646b9b82a35372cc9ff4cb4dcd55c806525aedc46bd7915c9c06dd8d4f4cf  archive.zip' | sha256sum -c -
+          unzip -p archive.zip KkalineArchive-0.2.1.apk > KkalineArchive-0.2.1.apk
+          echo '3562a6db36dcc0185de2e5c1c560a67619bc4d5f068eca8238ad07613f712682  KkalineArchive-0.2.1.apk' | sha256sum -c -
+          gh release create archive-v0.2.1 KkalineArchive-0.2.1.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false --title '깔이네 아카이브 0.2.1' --notes 'Android 10 이상 ARM64용. 기존 아카이브 0.2에 업데이트 설치할 수 있습니다. 비공식 Telegram 클라이언트입니다.'

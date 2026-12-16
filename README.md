@@ -1,5 +1,3 @@
-# 깔이네 카드 자동등록 앱
+# 깔이네 아카이브 0.2.1
 
-Android APK 배포 전용 저장소입니다. 가계부 소스 코드, 거래 데이터, 서명 비밀키는 포함하지 않습니다.
-
-설치 후 가계부 본인 계정으로 로그인해야 합니다.
+[Android 설치 파일](https://github.com/gaeulfafa/kkaline-card-download/releases/download/archive-v0.2.1/KkalineArchive-0.2.1.apk)
