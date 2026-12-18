@@ -30,8 +30,9 @@ jobs:
           signer=621e310df909fb5b2aef1b3fbd1881d6bd6538db9cb2b010a593deab8db4f220
           jq -e --arg signer "$signer" '.signing=="permanent" and .signerSha256==$signer and .applicationId=="com.kkaline.cardautosync"' card-autosync-release.json >/dev/null
           tools="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1 | xargs dirname)"
-          "$tools/apksigner" verify --print-certs kkaline-card-autosync.apk > "$RUNNER_TEMP/card-cert.txt"
-          grep -Fxi "Signer #1 certificate SHA-256 digest: $signer" "$RUNNER_TEMP/card-cert.txt"
+          "$tools/apksigner" verify --print-certs-pem kkaline-card-autosync.apk > "$RUNNER_TEMP/card-cert.txt"
+          actual="$(openssl x509 -in "$RUNNER_TEMP/card-cert.txt" -outform DER | sha256sum | cut -d' ' -f1)"
+          test "$actual" = "$signer" || { echo "::error::Unexpected APK signing certificate"; exit 1; }
           tag="card-autosync-v$version"
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release download "$tag" -p kkaline-card-autosync.apk -p card-autosync-release.json -D "$RUNNER_TEMP/previous"
