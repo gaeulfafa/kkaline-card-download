@@ -1,10 +1,10 @@
 {
-  "versionCode": 34,
-  "versionName": "0.8.10",
+  "versionCode": 35,
+  "versionName": "0.8.11",
   "applicationId": "com.kkaline.cardautosync",
-  "releaseUrl": "https://github.com/gaeulfafa/kkaline-card-download/releases/tag/card-autosync-v0.8.10",
-  "downloadUrl": "https://github.com/gaeulfafa/kkaline-card-download/releases/download/card-autosync-v0.8.10/kkaline-card-autosync.apk",
+  "releaseUrl": "https://github.com/gaeulfafa/kkaline-card-download/releases/tag/card-autosync-v0.8.11",
+  "downloadUrl": "https://github.com/gaeulfafa/kkaline-card-download/releases/download/card-autosync-v0.8.11/kkaline-card-autosync.apk",
   "signing": "permanent",
   "signerSha256": "621e310df909fb5b2aef1b3fbd1881d6bd6538db9cb2b010a593deab8db4f220",
-  "sha256": "01ce5059c7c246d737da2010124cad9a77ed972311123041ee4d0cf3666533d5"
+  "sha256": "bf3e3cd8625da1bf39666b74f619f1f9bc499e1313c9af62ae29906a1ef837bc"
 }
