@@ -1,8 +1,8 @@
 {
-  "versionCode": 12,
-  "versionName": "1.1.3",
-  "sha256": "c9e4c3343dcd9de7191fbad026d3d13fb0cc54f9040df44df82fb8e7ffb4389b",
+  "versionCode": 13,
+  "versionName": "1.1.4",
+  "sha256": "6a7f631a663f9e8fec2a2b0109fd302c38a0d9ff537c16b1839cfed884c4527c",
   "applicationId": "house.kkaline.namulink2",
   "signerSha256": "84b47608096ef704e08224a698c9ebf17aab7076368f81fb0243d90ec385a165",
-  "downloadUrl": "https://raw.githubusercontent.com/gaeulfafa/kkaline-card-download/main/link/Kkaline-Link-1.1.3.apk"
+  "downloadUrl": "https://raw.githubusercontent.com/gaeulfafa/kkaline-card-download/main/link/Kkaline-Link-1.1.4.apk"
 }
