@@ -42,3 +42,19 @@ jobs:
             exit 0
           fi
           gh release create "$tag" kkaline-card-autosync.apk card-autosync-release.json --target "$GITHUB_SHA" --title "깔이네 카드 자동등록 v$version" --notes 'Android 전용. 설치 후 본인 가계부 계정 로그인 필요. 테스트판은 서명 차이로 기존 APK 삭제 후 설치가 필요할 수 있습니다.' --latest
+      - name: Check anonymous APK downloads against the signed build
+        run: |
+          set -euo pipefail
+          expected="$(jq -r .sha256 card-autosync-release.json)"
+          version="$(jq -r .versionName card-autosync-release.json)"
+          for url in "https://github.com/gaeulfafa/kkaline-card-download/releases/download/card-autosync-v$version/kkaline-card-autosync.apk" "https://ssomin-money.web.app/card-download"; do
+            for attempt in {1..10}; do
+              if code="$(curl -fsSL --max-time 45 -o "$RUNNER_TEMP/download.apk" -w '%{http_code}' "$url")" && [ "$code" = 200 ] && echo "$expected  $RUNNER_TEMP/download.apk" | sha256sum -c -; then
+                unzip -tq "$RUNNER_TEMP/download.apk"
+                echo "$url $code $(stat -c%s "$RUNNER_TEMP/download.apk") $expected"
+                break
+              fi
+              if [ "$attempt" = 10 ]; then exit 1; fi
+              sleep 6
+            done
+          done
